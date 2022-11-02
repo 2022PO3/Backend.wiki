@@ -11,4 +11,9 @@ The following table contains all API-slugs, together with the requests and a sma
 | `api/licence-plates` | `POST` | (Raspbery Pi) Send recognised text from licence plate. |
 |`api/garage/<int:pk>`| `GET` | Get a specific garage with `id` of `pk` |
 
-## `api/garage`
+## Backend models
+This sections contains all the API models and their properties. Note that there is a difference between read-only properties, which are sent in a `GET`-request, but cannot be set in a `POST`-request (mostly because they are calculated from data in the database, but aren't contained _in_ the database) and writable attributes, which can be queried with a `GET`-request, and be set with a `POST`/`PUT`-request. A second note is that the API uses lowerCamelCase, but the database itself uses snake_case. If a model contains the field `first_name`, the corresponding attribute in the API is `firstName`.
+
+| Model Name | Writables | Read-only properties |
+|------------|-----------|----------------------|
+| User       |* `first_name` | |
