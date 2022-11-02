@@ -47,6 +47,7 @@ ParkingLot(
   floor_number: int,
   occupied: bool
 )
+```
 
 ### Licence plates
 The `LicencePlate`-model contains all neccessary information about a given licence plate, which is an abstraction for a vehicle. Note that a user can have many licence plates, but a licence plate can only have one user. The `garage`-field is used to check if the licence plate is inside a garage.
