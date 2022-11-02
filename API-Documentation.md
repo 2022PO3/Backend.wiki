@@ -64,7 +64,6 @@ LicencePlate(
 ### Garage
 
 * API route: `GET api/garages`
-* Response: 
 ```json
 {
     "data": [
