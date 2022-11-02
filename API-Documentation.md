@@ -8,5 +8,7 @@ The following table contains all API-slugs, together with the requests and a sma
 | Slug         | Requests  | Description |
 |--------------|-----------|-------------|
 | `api/garages` | `GET`     | Get all garages in the database. |
-| `api/licence-plates` | `POST` | (Raspbery Pi) Send a recognised text from licence plate. |
+| `api/licence-plates` | `POST` | (Raspbery Pi) Send recognised text from licence plate. |
 |`api/garage/<int:pk>`| `GET` | Get a specific garage with `id` of `pk` |
+
+## `api/garage`
