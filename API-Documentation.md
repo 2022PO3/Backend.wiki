@@ -15,7 +15,7 @@ The following table contains all API-slugs, together with the requests and a sma
 This sections contains all the API models and their properties. Note that there is a difference between read-only properties, which are sent in a `GET`-request, but cannot be set in a `POST`-request (mostly because they are calculated from data in the database, but aren't contained _in_ the database) and writable attributes, which can be queried with a `GET`-request, and be set with a `POST`/`PUT`-request. A second note is that the API uses lowerCamelCase, but the database itself uses snake_case. If a model contains the field `first_name`, the corresponding attribute in the API is `firstName`.
 
 ### User
-The user type contains all necessary information about the user. Note the information about a licence plate is stored in the `LicencePlate`-model.
+The user model contains all necessary information about the user. Note the information about a licence plate is stored in the `LicencePlate`-model.
 
 ```python
 User(
@@ -26,3 +26,36 @@ User(
   role: int[0, 1, 2, 3]
 )
 ```
+The `role`-field indicates which type the user is. There are four different roles: `GENERATED_USER`, `NORMAL_USER`, `GARAGE_OWNER` and `ADMIN`, which are assigned 0, 1, 2, 3 respectively.
+
+### Garage
+The garage model contains all necessary information about a single garage. The parking lots which are attributed to a `Garage` are stored in a separate table and model. Each garage can have many parking lots.
+
+```python
+Garage(
+  id: int,
+  name: str,
+  owner: User
+)
+```
+### Parking lot
+The `ParkingLot`-model contains the neccessary information per parking lot. Each parking lot is assigned to _one_ garage:
+```python
+ParkingLot(
+  id: int,
+  garage: Garage,
+  floor_number: int,
+  occupied: bool
+)
+
+### Licence plates
+The `LicencePlate`-model contains all neccessary information about a given licence plate, which is an abstraction for a vehicle. Note that a user can have many licence plates, but a licence plate can only have one user. The `garage`-field is used to check if the licence plate is inside a garage.
+```python
+LicencePlate(
+  id: int,
+  user: User
+  licence_plate: str
+  garage: Garage
+)
+```
+## Queries
