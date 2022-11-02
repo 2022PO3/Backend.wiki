@@ -60,3 +60,23 @@ LicencePlate(
 )
 ```
 ## Queries
+
+### Garage
+
+* API route: `GET api/garages`
+* Response: 
+```json
+{
+    "data": [
+        {
+            "id": number,
+            "owner": number,
+            "name": String,
+            "isFull": boolean,
+            "unoccupiedLots": number,
+            "parkingLots": number
+        },
+  ]
+}
+
+```
