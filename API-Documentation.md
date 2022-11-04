@@ -62,9 +62,10 @@ LicencePlate(
 ## Queries
 This sections contains the different queries of the API. A `GET`-request doesn't need any parameters to be sent (this will change in the near future) a `POST`- or `PUT`-request needs query parameters which represent the values which are posted or updated in the database.
 
+Every response will contain either a `data`-field which contains an array of the requested data (or returns the posted data in case of `POST`-request) or an `errors`-field, which contains an array of the server side errors.
 ### Garage
 
-* API route: `GET api/garages`
+* API route: `GET api/garages/`
 ```JavaScript
 {
     "data": [
@@ -81,4 +82,34 @@ This sections contains the different queries of the API. A `GET`-request doesn't
 ```
 
 ### Parking lots
-* 
+* API route:  `GET api/parking-lots/`
+```JavaScript
+{
+    "data": [
+        {
+            "id": number,
+            "garageId": number,
+            "name": String,
+            "floorNumber": boolean,
+            "occupied": number,
+        },
+  ]
+}
+```
+
+### Licence Plates
+* API route: `POST api/licence-plates/`
+* Query params:
+```JavaScript
+{
+  "garageId": number,
+  "licencePlate": String,
+}
+```
+* Response:
+```JavaScript
+{
+  "garageId": number,
+  "licencePlate": String,
+}
+```
