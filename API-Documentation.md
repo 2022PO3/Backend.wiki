@@ -89,8 +89,8 @@ Every response will contain either a `data`-field which contains an array of the
         {
             "id": number,
             "garageId": number,
-            "floorNumber": boolean,
-            "occupied": number,
+            "floorNumber": number,
+            "occupied": boolean,
         },
   ]
 }
